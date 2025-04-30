@@ -5,10 +5,10 @@ import pandas as pd
 app = Flask(__name__)
 
 # Load the trained model
-model = pickle.load(open('possible-solution/server/model.pkl', 'rb'))
+model = pickle.load(open('data/model.pkl', 'rb'))
 
 # Load the airports data
-airports_df = pd.read_csv('possible-solution/server/airports.csv')
+airports_df = pd.read_csv('data/airports.csv')
 
 # Enable CORS
 @app.after_request
