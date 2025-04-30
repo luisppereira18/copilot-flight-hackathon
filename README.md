@@ -103,6 +103,21 @@ The API documentation is automatically generated and served using Swagger. To ac
 
 3. Use the Swagger UI to view the available endpoints, their parameters, and example responses.
 
+## Pre-commit Hooks
+
+This project uses `pre-commit` hooks to enforce code quality checks. To set up the hooks locally, run the following commands:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+The hooks will automatically run on staged files during commits. To manually run the hooks on all files, use:
+
+```bash
+pre-commit run --all-files
+```
+
 ## Contribution Guidelines
 
 ### Reporting Issues

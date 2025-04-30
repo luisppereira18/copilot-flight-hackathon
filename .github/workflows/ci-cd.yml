@@ -26,6 +26,9 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r server/requirements.txt
 
+    - name: Run pre-commit checks
+      run: pre-commit run --all-files
+
     - name: Run tests
       run: |
         pytest server/tests
