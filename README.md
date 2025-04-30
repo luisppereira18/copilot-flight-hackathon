@@ -36,3 +36,69 @@ Contributions are warmly welcomed! ✨
 To contribute to a public exercise, please refer to our contribution guidelines [here](https://github.com/ps-copilot-sandbox/.github/blob/main/.github/CONTRIBUTING.md).
 
 To create a net new exercise, please use [this repository template](https://github.com/ps-copilot-sandbox/copilot-exercise-template).
+
+# General Documentation
+
+## Project Overview
+This project involves analyzing flight data, building predictive models, and creating APIs to serve predictions. It also includes a frontend for user interaction.
+
+## Setup Instructions
+
+### Prerequisites
+- Python 3.8 or higher
+- Node.js and npm (for frontend development)
+- pip (Python package manager)
+
+### Backend Setup
+1. Navigate to the `server` directory:
+   ```bash
+   cd server
+   ```
+2. Install the required Python dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start the Flask server:
+   ```bash
+   python app.py
+   ```
+
+### Frontend Setup
+1. Navigate to the `client` directory:
+   ```bash
+   cd client
+   ```
+2. Install the required Node.js dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the frontend development server:
+   ```bash
+   npm run dev
+   ```
+
+### Data Preparation
+1. Ensure the `data` directory contains the following files:
+   - `flights.csv`: Raw flight data
+   - `airports.csv`: Processed airport data
+   - `random_forest_model.pkl`: Trained model file
+
+2. If these files are missing, run the provided Jupyter notebooks to generate them.
+
+## Contribution Guidelines
+
+### Reporting Issues
+- Use the GitHub Issues tab to report bugs or request features.
+- Provide a clear description and steps to reproduce the issue.
+
+### Submitting Changes
+1. Fork the repository and create a new branch for your changes.
+2. Make your changes and commit them with clear commit messages.
+3. Submit a pull request to the main repository.
+
+### Code Style
+- Follow PEP 8 guidelines for Python code.
+- Use consistent indentation and naming conventions.
+
+## License
+This project is licensed under the MIT License. See the `LICENSE` file for details.
