@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ./server
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./server:/app
+    command: python app.py
+
+  client:
+    build:
+      context: ./possible-solution/client
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./possible-solution/client:/app
+    command: npm run dev
+
+  jupyter:
+    image: jupyter/base-notebook:latest
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./:/home/jovyan/work
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
