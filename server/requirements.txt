@@ -5,3 +5,4 @@ numpy
 joblib
 pytest
 pytest-flask
+flasgger

@@ -1,8 +1,13 @@
 from flask import Flask, request, jsonify
 import pickle
 import pandas as pd
+from flasgger import Swagger, swag_from
+import requests
 
 app = Flask(__name__)
+
+# Initialize Swagger
+swagger = Swagger(app)
 
 # Load the trained model
 model = pickle.load(open('data/model.pkl', 'rb'))
@@ -21,6 +26,38 @@ def after_request(response):
     return response
 
 @app.route('/predict', methods=['GET'])
+@swag_from({
+    'responses': {
+        '200': {
+            'description': 'Prediction result',
+            'examples': {
+                'application/json': {
+                    'delay_probability': 0.75,
+                    'confidence': 0.85
+                }
+            }
+        },
+        '400': {
+            'description': 'Error occurred'
+        }
+    },
+    'parameters': [
+        {
+            'name': 'day_of_week',
+            'in': 'query',
+            'type': 'integer',
+            'required': True,
+            'description': 'Day of the week (0-6)'
+        },
+        {
+            'name': 'airport_id',
+            'in': 'query',
+            'type': 'integer',
+            'required': True,
+            'description': 'Airport ID'
+        }
+    ]
+})
 def predict():
     """
     Predict the likelihood of a flight delay.
@@ -44,6 +81,24 @@ def predict():
         return jsonify({'error': str(e)}), 400
 
 @app.route('/airports', methods=['GET'])
+@swag_from({
+    'responses': {
+        '200': {
+            'description': 'List of airports',
+            'examples': {
+                'application/json': [
+                    {
+                        'OriginAirportID': 123,
+                        'OriginAirportName': 'Example Airport'
+                    }
+                ]
+            }
+        },
+        '500': {
+            'description': 'Error occurred'
+        }
+    }
+})
 def airports():
     """
     Returns a list of airport names and IDs, sorted alphabetically.
@@ -56,6 +111,90 @@ def airports():
         return jsonify(airports_list)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+# Add a route to fetch weather data
+@app.route('/weather', methods=['GET'])
+@swag_from({
+    'responses': {
+        '200': {
+            'description': 'Weather data for airports in the specified state',
+            'examples': {
+                'application/json': [
+                    {
+                        'airport': 'Example Airport',
+                        'city': 'Example City',
+                        'temperature': 25.5,
+                        'description': 'clear sky'
+                    }
+                ]
+            }
+        },
+        '400': {
+            'description': 'State parameter is required'
+        },
+        '404': {
+            'description': 'No airports found for the specified state'
+        },
+        '500': {
+            'description': 'Error occurred'
+        }
+    },
+    'parameters': [
+        {
+            'name': 'state',
+            'in': 'query',
+            'type': 'string',
+            'required': True,
+            'description': 'State for which to fetch weather data'
+        }
+    ]
+})
+def weather():
+    """
+    Fetch weather data for airports by state using OpenWeather API.
+    Accepts 'state' as a query parameter.
+    Returns weather information for airports in the specified state.
+    """
+    try:
+        state = request.args.get('state')
+        if not state:
+            return jsonify({'error': 'State parameter is required'}), 400
+
+        # Filter airports by state
+        state_airports = airports_df[airports_df['State'] == state]
+        if state_airports.empty:
+            return jsonify({'error': 'No airports found for the specified state'}), 404
+
+        # Fetch weather data for each airport
+        weather_data = []
+        api_key = 'YOUR_OPENWEATHER_API_KEY'  # Replace with your OpenWeather API key
+        for _, airport in state_airports.iterrows():
+            city = airport['City']
+            response = requests.get(
+                f'http://api.openweathermap.org/data/2.5/weather',
+                params={'q': city, 'appid': api_key, 'units': 'metric'}
+            )
+            if response.status_code == 200:
+                weather_info = response.json()
+                weather_data.append({
+                    'airport': airport['OriginAirportName'],
+                    'city': city,
+                    'temperature': weather_info['main']['temp'],
+                    'description': weather_info['weather'][0]['description']
+                })
+            else:
+                weather_data.append({
+                    'airport': airport['OriginAirportName'],
+                    'city': city,
+                    'error': 'Weather data not available'
+                })
+
+        return jsonify(weather_data)
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+# Remove incorrect reference to swagger_ui_blueprint
+# Swagger UI is automatically served by flasgger when initialized.
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -85,6 +85,24 @@ This project involves analyzing flight data, building predictive models, and cre
 
 2. If these files are missing, run the provided Jupyter notebooks to generate them.
 
+## Using Swagger for API Documentation
+
+The API documentation is automatically generated and served using Swagger. To access the Swagger UI:
+
+1. Start the server by running the Flask application:
+   ```bash
+   python server/app.py
+   ```
+
+2. Open your web browser and navigate to:
+   ```
+   http://localhost:5000/apidocs/
+   ```
+
+   This URL provides an interactive interface to explore and test the API endpoints.
+
+3. Use the Swagger UI to view the available endpoints, their parameters, and example responses.
+
 ## Contribution Guidelines
 
 ### Reporting Issues
