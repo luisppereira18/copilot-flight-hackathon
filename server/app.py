@@ -104,7 +104,7 @@ def airports():
     Returns a list of airport names and IDs, sorted alphabetically.
     """
     try:
-        airports = airports_df[['OriginAirportID', 'OriginAirportName']].drop_duplicates()
+        airports = airports_df[['OriginAirportID', 'OriginAirportName', 'OriginState', 'OriginCity']].drop_duplicates()
         airports = airports.sort_values(by='OriginAirportName')
         airports_list = airports.to_dict(orient='records')
 
