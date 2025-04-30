@@ -1,71 +1,71 @@
-OriginAirportID,OriginAirportName
-15304,Tampa International
-14122,Pittsburgh International
-14747,Seattle/Tacoma International
-13930,Chicago O'Hare International
-13931,Norfolk International
-13796,Metropolitan Oakland International
-12264,Washington Dulles International
-12478,John F. Kennedy International
-12892,Los Angeles International
-13204,Orlando International
-10821,Baltimore/Washington International Thurgood Marshall
-11057,Charlotte Douglas International
-12889,McCarran International
-14107,Phoenix Sky Harbor International
-12191,William P Hobby
-11292,Denver International
-11433,Detroit Metro Wayne County
-14893,Sacramento International
-10397,Hartsfield-Jackson Atlanta International
-14869,Salt Lake City International
-10721,Logan International
-12266,George Bush Intercontinental/Houston
-14683,San Antonio International
-14771,San Francisco International
-13487,Minneapolis-St Paul International
-13198,Kansas City International
-11066,Port Columbus International
-11618,Newark Liberty International
-10693,Nashville International
-14100,Philadelphia International
-13891,Ontario International
-11259,Dallas Love Field
-14679,San Diego International
-14843,Luis Munoz Marin International
-14057,Portland International
-12954,Long Beach Airport
-12339,Indianapolis International
-11298,Dallas/Fort Worth International
-10792,Buffalo Niagara International
-13303,Miami International
-14831,Norman Y. Mineta San Jose International
-13232,Chicago Midway International
-14908,John Wayne Airport-Orange County
-12953,LaGuardia
-11278,Ronald Reagan Washington National
-10800,Bob Hope
-13495,Louis Armstrong New Orleans International
-14730,Louisville International-Standiford Field
-13342,General Mitchell International
-14570,Reno/Tahoe International
-10423,Austin - Bergstrom International
-13871,Eppley Airfield
-15016,Lambert-St. Louis International
-10140,Albuquerque International Sunport
-11042,Cleveland-Hopkins International
-11697,Fort Lauderdale-Hollywood International
-10529,Bradley International
-12451,Jacksonville International
-15376,Tucson International
-14307,Theodore Francis Green State
-14524,Richmond International
-13851,Will Rogers World
-12173,Honolulu International
-10299,Ted Stevens Anchorage International
-11193,Cincinnati/Northern Kentucky International
-14027,Palm Beach International
-14492,Raleigh-Durham International
-13244,Memphis International
-13830,Kahului Airport
-14635,Southwest Florida International
+OriginAirportID,OriginAirportName,OriginState,OriginCity
+15304,Tampa International,FL,Tampa
+14122,Pittsburgh International,PA,Pittsburgh
+14747,Seattle/Tacoma International,WA,Seattle
+13930,Chicago O'Hare International,IL,Chicago
+13931,Norfolk International,VA,Norfolk
+13796,Metropolitan Oakland International,CA,Oakland
+12264,Washington Dulles International,DC,Washington
+12478,John F. Kennedy International,NY,New York
+12892,Los Angeles International,CA,Los Angeles
+13204,Orlando International,FL,Orlando
+10821,Baltimore/Washington International Thurgood Marshall,MD,Baltimore
+11057,Charlotte Douglas International,NC,Charlotte
+12889,McCarran International,NV,Las Vegas
+14107,Phoenix Sky Harbor International,AZ,Phoenix
+12191,William P Hobby,TX,Houston
+11292,Denver International,CO,Denver
+11433,Detroit Metro Wayne County,MI,Detroit
+14893,Sacramento International,CA,Sacramento
+10397,Hartsfield-Jackson Atlanta International,GA,Atlanta
+14869,Salt Lake City International,UT,Salt Lake City
+10721,Logan International,MA,Boston
+12266,George Bush Intercontinental/Houston,TX,Houston
+14683,San Antonio International,TX,San Antonio
+14771,San Francisco International,CA,San Francisco
+13487,Minneapolis-St Paul International,MN,Minneapolis
+13198,Kansas City International,MO,Kansas City
+11066,Port Columbus International,OH,Columbus
+11618,Newark Liberty International,NJ,Newark
+10693,Nashville International,TN,Nashville
+14100,Philadelphia International,PA,Philadelphia
+13891,Ontario International,CA,Ontario
+11259,Dallas Love Field,TX,Dallas
+14679,San Diego International,CA,San Diego
+14843,Luis Munoz Marin International,PR,San Juan
+14057,Portland International,OR,Portland
+12954,Long Beach Airport,CA,Long Beach
+12339,Indianapolis International,IN,Indianapolis
+11298,Dallas/Fort Worth International,TX,Dallas/Fort Worth
+10792,Buffalo Niagara International,NY,Buffalo
+13303,Miami International,FL,Miami
+14831,Norman Y. Mineta San Jose International,CA,San Jose
+13232,Chicago Midway International,IL,Chicago
+14908,John Wayne Airport-Orange County,CA,Santa Ana
+12953,LaGuardia,NY,New York
+11278,Ronald Reagan Washington National,DC,Washington
+10800,Bob Hope,CA,Burbank
+13495,Louis Armstrong New Orleans International,LA,New Orleans
+14730,Louisville International-Standiford Field,KY,Louisville
+13342,General Mitchell International,WI,Milwaukee
+14570,Reno/Tahoe International,NV,Reno
+10423,Austin - Bergstrom International,TX,Austin
+13871,Eppley Airfield,NE,Omaha
+15016,Lambert-St. Louis International,MO,St. Louis
+10140,Albuquerque International Sunport,NM,Albuquerque
+11042,Cleveland-Hopkins International,OH,Cleveland
+11697,Fort Lauderdale-Hollywood International,FL,Fort Lauderdale
+10529,Bradley International,CT,Hartford
+12451,Jacksonville International,FL,Jacksonville
+15376,Tucson International,AZ,Tucson
+14307,Theodore Francis Green State,RI,Providence
+14524,Richmond International,VA,Richmond
+13851,Will Rogers World,OK,Oklahoma City
+12173,Honolulu International,HI,Honolulu
+10299,Ted Stevens Anchorage International,AK,Anchorage
+11193,Cincinnati/Northern Kentucky International,OH,Cincinnati
+14027,Palm Beach International,FL,West Palm Beach/Palm Beach
+14492,Raleigh-Durham International,NC,Raleigh/Durham
+13244,Memphis International,TN,Memphis
+13830,Kahului Airport,HI,Kahului
+14635,Southwest Florida International,FL,Fort Myers

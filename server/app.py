@@ -161,19 +161,22 @@ def weather():
             return jsonify({'error': 'State parameter is required'}), 400
 
         # Filter airports by state
-        state_airports = airports_df[airports_df['State'] == state]
+        state_airports = airports_df[airports_df['OriginState'] == state]
         if state_airports.empty:
             return jsonify({'error': 'No airports found for the specified state'}), 404
 
         # Fetch weather data for each airport
         weather_data = []
-        api_key = 'YOUR_OPENWEATHER_API_KEY'  # Replace with your OpenWeather API key
+        api_key = 'b68eee8366cc18f9063806d2e3972e26'  # Replace with your OpenWeather API key
         for _, airport in state_airports.iterrows():
-            city = airport['City']
+            city = airport['OriginCity']
             response = requests.get(
                 f'http://api.openweathermap.org/data/2.5/weather',
                 params={'q': city, 'appid': api_key, 'units': 'metric'}
             )
+            print(response.url)  # Debugging line to check the request URL
+            print(response.status_code)  # Debugging line to check the response status code
+            print(response.json())  # Debugging line to check the response content
             if response.status_code == 200:
                 weather_info = response.json()
                 weather_data.append({
